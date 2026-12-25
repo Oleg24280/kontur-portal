@@ -1,0 +1,30 @@
+# Локальные данные и секреты
+runtime/
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Временные файлы и резервные копии
+*.tmp
+*.temp
+*.log
+*.bak
+*.orig
+*.rej
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Служебные файлы редакторов
+.vscode/
+.idea/
