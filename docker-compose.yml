@@ -1,0 +1,26 @@
+services:
+  portal:
+    build: .
+    image: kontur-portal:local
+    container_name: kontur-portal
+    ports:
+      - "8775:8775"
+    volumes:
+      - ./runtime:/app/runtime
+    # Настройки почты берутся из .env (см. .env.example). Без них письма
+    # с кодами сохраняются в runtime/mail. Учебный пароль сюда не передаётся:
+    # он вводится в терминале при первом запуске.
+    environment:
+      PORTAL_SMTP_HOST: ${PORTAL_SMTP_HOST:-}
+      PORTAL_SMTP_PORT: ${PORTAL_SMTP_PORT:-587}
+      PORTAL_SMTP_USER: ${PORTAL_SMTP_USER:-}
+      PORTAL_SMTP_PASSWORD: ${PORTAL_SMTP_PASSWORD:-}
+      PORTAL_SMTP_FROM: ${PORTAL_SMTP_FROM:-}
+      PORTAL_SMTP_TLS: ${PORTAL_SMTP_TLS:-starttls}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8775/api/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
